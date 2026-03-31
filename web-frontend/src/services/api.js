@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Creamos un núcleo (Service) de Axios que nos ahorrará re-escribir la URL
 const api = axios.create({
-    baseURL: 'http://localhost:3000/api', // Apunta a nuestro Express
+    baseURL: 'https://purificapp-web-production.up.railway.app/api', // Apunta a nuestro Express
     headers: {
         'Content-Type': 'application/json'
     }
