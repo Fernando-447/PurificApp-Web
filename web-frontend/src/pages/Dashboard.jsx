@@ -17,7 +17,8 @@ const Dashboard = () => {
 
     const fetchDatos = async () => {
         try {
-            const resPedidos = await api.get('/orders');
+            const endpoint = esCliente ? '/orders/mis-pedidos' : '/orders';
+            const resPedidos = await api.get(endpoint);
             setPedidos(resPedidos.data);
 
             if (esProveedor) {
@@ -104,12 +105,12 @@ const Dashboard = () => {
     return (
         <div className="app-container animate-fade-in" style={{ marginTop: '2rem' }}>
             <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'white' }}>
-                {esAdmin ? 'Puesto de Mando Global (SuperAdmin)' : (esProveedor ? 'Panel de Operaciones de Sucursal' : (esRepartidor ? 'Panel de Rutas de Entrega' : 'Mis Pedidos'))}
+                {esAdmin ? 'Panel SuperAdmin' : (esProveedor ? 'Panel de Control' : (esRepartidor ? 'Mis Rutas' : 'Mis Pedidos'))}
             </h2>
             
-            {loading ? <p>Cargando lista de pedidos...</p> : (
+            {loading ? <p>Cargando pedidos...</p> : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                    {pedidos.length === 0 && <p style={{ opacity: 0.6 }}>No hay pedidos activos disponibles.</p>}
+                    {pedidos.length === 0 && <p style={{ opacity: 0.6 }}>No hay pedidos recientes.</p>}
                     
                     {pedidos.map(p => (
                         <div key={p.id} className="glass-panel" style={{ padding: '1.5rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
@@ -149,11 +150,24 @@ const Dashboard = () => {
                                 </p>
 
                                 {/* Controles de Cambio de Fase */}
-                                {(esProveedor || esRepartidor) && p.estado !== 'ENTREGADO' && p.estado !== 'CANCELADO' && (
+                                {p.estado !== 'ENTREGADO' && p.estado !== 'CANCELADO' && (
                                     <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: 'auto' }}>
-                                        {p.estado === 'ASIGNADO' && <button className="btn" style={{ background: '#8b5cf6', color: 'white', flex: 1 }} onClick={() => changeStatus(p.id, 'EN_CAMINO')}>🛣️ En Ruta</button>}
-                                        {p.estado === 'EN_CAMINO' && <button className="btn" style={{ background: '#10b981', color: 'white', flex: 1 }} onClick={() => changeStatus(p.id, 'ENTREGADO')}>✅ Entregar</button>}
-                                        {esProveedor && <button className="btn" style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', flex: 1 }} onClick={() => changeStatus(p.id, 'CANCELADO')}>❌ Abortar Misión</button>}
+                                        {/* Acciones Exclusivas del Repartidor */}
+                                        {esRepartidor && p.estado === 'ASIGNADO' && (
+                                            <button className="btn" style={{ background: '#8b5cf6', color: 'white', flex: 1 }} onClick={() => changeStatus(p.id, 'EN_CAMINO')}>🛣️ En Ruta</button>
+                                        )}
+                                        {esRepartidor && p.estado === 'EN_CAMINO' && (
+                                            <button className="btn" style={{ background: '#10b981', color: 'white', flex: 1 }} onClick={() => changeStatus(p.id, 'ENTREGADO')}>✅ Entregar</button>
+                                        )}
+                                        
+                                        {/* Opciones del Proveedor */}
+                                        {esProveedor && p.estado === 'PENDIENTE' && (
+                                            <p style={{ fontSize: '0.8rem', color: '#f59e0b', width: '100%', textAlign: 'center' }}>Asigna un repartidor arriba ☝️ para que inicie la entrega.</p>
+                                        )}
+                                        
+                                        {esProveedor && (
+                                            <button className="btn" style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', flex: 1 }} onClick={() => changeStatus(p.id, 'CANCELADO')}>❌ Abortar Misión</button>
+                                        )}
                                         
                                         {/* Botón Maestro de Edición (Proveedor) */}
                                         {esProveedor && p.estado !== 'ENTREGADO' && (
@@ -219,10 +233,10 @@ const Dashboard = () => {
                         <div style={{ display: 'flex', gap: '1rem' }}>
                             {esProveedor && (
                                 <button className="btn btn-primary" style={{ flex: 1 }} onClick={guardarModificacion} disabled={carritoTemporal.length === 0}>
-                                    Recalcular y Grabar
+                                    Guardar Cambios
                                 </button>
                             )}
-                            <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setModificandoPedidoId(null)}>Cerrar Tablero</button>
+                            <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setModificandoPedidoId(null)}>Cerrar</button>
                         </div>
                     </div>
                 </div>

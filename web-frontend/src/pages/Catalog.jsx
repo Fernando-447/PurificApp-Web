@@ -14,6 +14,7 @@ const Catalog = () => {
     const [loading, setLoading] = useState(true);
     const [savedAddresses, setSavedAddresses] = useState([]);
     const [address, setAddress] = useState('');
+    const [modoManual, setModoManual] = useState(false);
     const [successMsg, setSuccessMsg] = useState('');
 
     useEffect(() => {
@@ -169,21 +170,36 @@ const Catalog = () => {
 
                 <div className="input-group">
                     <label style={{ color: 'var(--color-primary)' }}>¿Dónde lo entregamos?</label>
-                    {savedAddresses.length > 0 ? (
-                        <select className="input-field" value={address} onChange={(e) => setAddress(e.target.value)} style={{ background: 'rgba(0,0,0,0.5)', height: '50px' }}>
+                    {savedAddresses.length > 0 && !modoManual ? (
+                        <select className="input-field" value={address} onChange={(e) => {
+                            if (e.target.value === 'MANUAL') {
+                                setModoManual(true);
+                                setAddress('');
+                            } else {
+                                setAddress(e.target.value);
+                            }
+                        }} style={{ background: 'rgba(0,0,0,0.5)', height: '50px' }}>
                             {savedAddresses.map(d => (
-                                <option key={d.id} value={d.calle_numero}>📍 {d.alias} ({d.calle_numero})</option>
+                                <option key={d.id} value={d.calle_numero}>{d.es_principal ? '⭐' : '📍'} {d.alias} ({d.calle_numero})</option>
                             ))}
+                            <option value="MANUAL">✍️ Usar otra dirección manual...</option>
                         </select>
                     ) : (
-                        <textarea 
-                            className="input-field" 
-                            placeholder="Escribe tu calle detallada o ve a 'Mi Perfil' para guardar una dirección."
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            rows="3"
-                            style={{ resize: 'none', background: 'rgba(0,0,0,0.3)' }}
-                        ></textarea>
+                        <div>
+                            <textarea 
+                                className="input-field" 
+                                placeholder="Escribe tu calle detallada o ve a 'Mi Perfil' para guardar una dirección."
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
+                                rows="3"
+                                style={{ resize: 'none', background: 'rgba(0,0,0,0.3)', marginBottom: '0.5rem' }}
+                            ></textarea>
+                            {savedAddresses.length > 0 && (
+                                <button className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }} onClick={() => { setModoManual(false); setAddress(savedAddresses[0].calle_numero); }}>
+                                    Volver a Libreta Guardada
+                                </button>
+                            )}
+                        </div>
                     )}
                 </div>
                 
@@ -193,7 +209,7 @@ const Catalog = () => {
                     disabled={cart.length === 0 || !address}
                     onClick={handleCheckout}
                 >
-                    Generar Compra en Sucursal
+                    Confirmar Pedido
                 </button>
             </div>
         </div>

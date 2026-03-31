@@ -51,31 +51,31 @@ const Navbar = () => {
                         {rol === 'PROVEEDOR' && (
                             <>
                                 <Link to="/inventario" className="nav-link">📦 Catálogo de Productos</Link>
-                                <Link to="/empleados" className="nav-link">👷 Mi Flotilla</Link>
-                                <Link to="/panel" className="nav-link">📊 Puesto de Mando (Ventas)</Link>
+                                <Link to="/empleados" className="nav-link">👷 Mis Empleados</Link>
+                                <Link to="/panel" className="nav-link">📊 Panel de Control</Link>
                             </>
                         )}
 
                         {/* Menú Exclusivo del SuperAdmin (Dueño del Software) */}
                         {rol === 'SUPERADMIN' && (
                             <Link to="/franquicias" className="nav-link" style={{ color: '#fbbf24', borderBottom: '2px solid #fbbf24', background: 'rgba(251, 191, 36, 0.1)', padding: '0.5rem 1rem', borderRadius: '8px' }}>
-                                👑 Consola Maestra SaaS
+                                👑 Panel SuperAdmin
                             </Link>
                         )}
                         
                         {/* Menú Exclusivo de Chofer */}
                         {rol === 'REPARTIDOR' && (
-                            <Link to="/panel" className="nav-link">🚚 Mis Rutas de Hoy</Link>
+                            <Link to="/panel" className="nav-link">🚚 Mis Rutas</Link>
                         )}
                         
                         <button onClick={handleLogout} className="btn btn-outline" style={{ padding: '0.4rem 1rem', fontSize: '0.85rem' }}>
-                            Desconectar Fase
+                            Cerrar Sesión
                         </button>
                     </>
                 ) : (
                     <>
                     <Link to="/login" className="btn btn-primary" style={{ padding: '0.5rem 1.2rem', fontSize: '0.9rem' }}>
-                        Acceder al Portal
+                        Iniciar Sesión
                     </Link>
                     </>
                 )}

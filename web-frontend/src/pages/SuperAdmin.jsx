@@ -106,32 +106,32 @@ const SuperAdmin = () => {
 
     return (
         <div className="app-container animate-fade-in" style={{ marginTop: '2rem' }}>
-            <h2 style={{ fontSize: '2.5rem', color: 'white', marginBottom: '2rem' }}>Centro de Mando Absoluto (SaaS)</h2>
+            <h2 style={{ fontSize: '2.5rem', color: 'white', marginBottom: '2rem' }}>Panel SuperAdmin</h2>
 
             {/* TAB SYSTEM NAVIGATION */}
             <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem', marginBottom: '2rem' }}>
-                <button className={`btn ${tab==='NUEVA' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('NUEVA')}>➕ Afiliar Franquicia</button>
-                <button className={`btn ${tab==='FRANQUICIAS' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('FRANQUICIAS')}>📍 Auditoría de Corporaciones</button>
-                <button className={`btn ${tab==='PADRON' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('PADRON')}>🌍 Padrón Humano (Usuarios)</button>
+                <button className={`btn ${tab==='NUEVA' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('NUEVA')}>➕ Nueva Franquicia</button>
+                <button className={`btn ${tab==='FRANQUICIAS' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('FRANQUICIAS')}>📍 Lista de Franquicias</button>
+                <button className={`btn ${tab==='PADRON' ? 'btn-primary' : 'btn-outline'}`} onClick={()=>setTab('PADRON')}>🌍 Lista de Usuarios</button>
             </div>
 
             {/* VIEW 1: CREAR NUEVA FRANQUICIA */}
             {tab === 'NUEVA' && (
                 <div className="glass-panel" style={{ padding: '2rem', maxWidth: '600px', margin: '0 auto' }}>
-                    <h3 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem' }}>Eslabón Doble: Franquicia + Dueño</h3>
+                    <h3 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem' }}>Crear Franquicia y Dueño</h3>
                     {successMsg && <div style={{ padding: '1rem', background: 'rgba(16, 185, 129, 0.15)', color: '#6ee7b7', borderRadius: '8px', marginBottom: '1.5rem' }}>✅ {successMsg}</div>}
                     
                     <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        <h4 style={{ color:'white', opacity:0.8 }}>Local Físico</h4>
+                        <h4 style={{ color:'white', opacity:0.8 }}>Datos de la Sucursal</h4>
                         <input className="input-field" name="nombre_sucursal" value={formNueva.nombre_sucursal} onChange={e=>setFormNueva({...formNueva, nombre_sucursal: e.target.value})} placeholder="Nombre Comercial (Ej. Agua Sur)" required />
-                        <input className="input-field" name="direccion" value={formNueva.direccion} onChange={e=>setFormNueva({...formNueva, direccion: e.target.value})} placeholder="Domicilio Operativo" required />
+                        <input className="input-field" name="direccion" value={formNueva.direccion} onChange={e=>setFormNueva({...formNueva, direccion: e.target.value})} placeholder="Dirección Completa" required />
                         
-                        <h4 style={{ color:'white', opacity:0.8, marginTop:'1rem' }}>Identidad del Empresario (Login)</h4>
-                        <input className="input-field" name="nombre_dueno" value={formNueva.nombre_dueno} onChange={e=>setFormNueva({...formNueva, nombre_dueno: e.target.value})} placeholder="Nombre completo del inversor" required />
-                        <input className="input-field" type="email" name="email_dueno" value={formNueva.email_dueno} onChange={e=>setFormNueva({...formNueva, email_dueno: e.target.value})} placeholder="Email Maestro" required />
+                        <h4 style={{ color:'white', opacity:0.8, marginTop:'1rem' }}>Datos del Dueño</h4>
+                        <input className="input-field" name="nombre_dueno" value={formNueva.nombre_dueno} onChange={e=>setFormNueva({...formNueva, nombre_dueno: e.target.value})} placeholder="Nombre Completo" required />
+                        <input className="input-field" type="email" name="email_dueno" value={formNueva.email_dueno} onChange={e=>setFormNueva({...formNueva, email_dueno: e.target.value})} placeholder="Correo Electrónico" required />
                         <input className="input-field" type="text" name="password_dueno" minLength="6" value={formNueva.password_dueno} onChange={e=>setFormNueva({...formNueva, password_dueno: e.target.value})} placeholder="Contraseña Inicial" required />
 
-                        <button className="btn btn-primary" style={{ marginTop: '1rem' }}>Vincular y Dar de Alta</button>
+                        <button className="btn btn-primary" style={{ marginTop: '1rem' }}>Crear Franquicia</button>
                     </form>
                 </div>
             )}
@@ -139,14 +139,14 @@ const SuperAdmin = () => {
             {/* VIEW 2: AUDITORÍA Y EDICIÓN DE FRANQUICIAS FISICAS */}
             {tab === 'FRANQUICIAS' && (
                 <div className="glass-panel" style={{ padding: '2rem', overflowX: 'auto' }}>
-                    <h3 style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>Auditoría Analítica y Reconfiguración Local</h3>
+                    <h3 style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>Franquicias Activas</h3>
                     <table style={{ width: '100%', marginTop: '1rem', borderCollapse: 'collapse', textAlign: 'left', color: '#e2e8f0' }}>
                         <thead>
                             <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                                <th style={{ padding: '1rem' }}>ID Master</th>
-                                <th style={{ padding: '1rem' }}>Entidad Comercial</th>
-                                <th style={{ padding: '1rem' }}>Dirección de Operaciones</th>
-                                <th style={{ padding: '1rem', textAlign: 'right' }}>Panel Físico (Poder Admn)</th>
+                                <th style={{ padding: '1rem' }}>ID</th>
+                                <th style={{ padding: '1rem' }}>Nombre</th>
+                                <th style={{ padding: '1rem' }}>Dirección</th>
+                                <th style={{ padding: '1rem', textAlign: 'right' }}>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -157,10 +157,10 @@ const SuperAdmin = () => {
                                     <td style={{ padding: '1rem' }}>{f.direccion}</td>
                                     <td style={{ padding: '1rem', textAlign: 'right', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
                                         <button className="btn btn-outline" style={{ padding: '0.4rem 1rem', fontSize: '0.85rem', color: '#fbbf24', borderColor: '#fbbf24' }} onClick={() => setModalEditFranquicia(f)}>
-                                            ✏️ Forzar Edición
+                                            ✏️ Editar
                                         </button>
                                         <button className="btn btn-primary" style={{ padding: '0.4rem 1rem', fontSize: '0.85rem' }} onClick={() => openDetalle(f.id)}>
-                                            👁️ Auditar Operativa
+                                            👁️ Ver Detalles
                                         </button>
                                     </td>
                                 </tr>
@@ -173,15 +173,15 @@ const SuperAdmin = () => {
             {/* VIEW 3: CRUD Y EDICIONES BIOLÓGICAS/DIGITALES DE USUARIOS */}
             {tab === 'PADRON' && (
                 <div className="glass-panel" style={{ padding: '2rem', overflowX: 'auto' }}>
-                    <h3 style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>Control Maestro de Identidades</h3>
-                    {loading ? <p>Adquiriendo padrón total de las bases de datos de zona...</p> : (
+                    <h3 style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>Gestión de Usuarios</h3>
+                    {loading ? <p>Cargando usuarios...</p> : (
                         <table style={{ width: '100%', marginTop: '1rem', borderCollapse: 'collapse', textAlign: 'left', color: '#e2e8f0' }}>
                             <thead>
                                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                                    <th style={{ padding: '1rem' }}>Identidad (Token Biométrico)</th>
-                                    <th style={{ padding: '1rem' }}>Escala de Autoridad (Rol)</th>
-                                    <th style={{ padding: '1rem' }}>Vinculación Física / Contrato</th>
-                                    <th style={{ padding: '1rem', textAlign: 'right' }}>Mandato Administrativo</th>
+                                    <th style={{ padding: '1rem' }}>Usuario</th>
+                                    <th style={{ padding: '1rem' }}>Rol</th>
+                                    <th style={{ padding: '1rem' }}>Sucursal</th>
+                                    <th style={{ padding: '1rem', textAlign: 'right' }}>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -192,10 +192,10 @@ const SuperAdmin = () => {
                                             <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{u.email}</div>
                                         </td>
                                         <td style={{ padding: '1rem' }}>{getRoleBadge(u.rol)}</td>
-                                        <td style={{ padding: '1rem', color: u.sucursal ? '#3b82f6' : 'var(--color-text-muted)' }}>{u.sucursal ? u.sucursal : 'Sín ataduras territoriales'}</td>
+                                        <td style={{ padding: '1rem', color: u.sucursal ? '#3b82f6' : 'var(--color-text-muted)' }}>{u.sucursal ? u.sucursal : 'Global'}</td>
                                         <td style={{ padding: '1rem', textAlign: 'right', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                                            <button className="btn btn-outline" style={{ padding:'0.4rem 0.8rem', fontSize:'0.8rem', color:'#fbbf24', borderColor:'#fbbf24'}} onClick={()=>setModalEditUser(u)}>✏️ Penetrar Perfil</button>
-                                            <button className="btn" style={{ padding:'0.4rem 0.8rem', fontSize:'0.8rem', background: 'rgba(239,68,68,0.2)', color:'#f87171' }} disabled={u.rol==='SUPERADMIN'} onClick={()=>handleDeleteUser(u.id, u.nombre)}>Erradicar</button>
+                                            <button className="btn btn-outline" style={{ padding:'0.4rem 0.8rem', fontSize:'0.8rem', color:'#fbbf24', borderColor:'#fbbf24'}} onClick={()=>setModalEditUser(u)}>✏️ Editar</button>
+                                            <button className="btn" style={{ padding:'0.4rem 0.8rem', fontSize:'0.8rem', background: 'rgba(239,68,68,0.2)', color:'#f87171' }} disabled={u.rol==='SUPERADMIN'} onClick={()=>handleDeleteUser(u.id, u.nombre)}>Eliminar</button>
                                         </td>
                                     </tr>
                                 ))}

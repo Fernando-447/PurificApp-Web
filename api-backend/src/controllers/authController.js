@@ -28,8 +28,8 @@ exports.register = async (req, res) => {
 
         // Insertar en la BD el nuevo usuario
         const [result] = await pool.query(
-            'INSERT INTO usuarios (nombre, email, password, rol, telefono) VALUES (?, ?, ?, ?, ?)',
-            [nombre, email, hashedPassword, userRole, telefono || null]
+            'INSERT INTO usuarios (nombre, email, password, rol) VALUES (?, ?, ?, ?)',
+            [nombre, email, hashedPassword, userRole]
         );
 
         res.status(201).json({
