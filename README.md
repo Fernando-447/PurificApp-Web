@@ -108,6 +108,6 @@ El proyecto está 100% optimizado para la nube. Puedes desplegar este SaaS masiv
 
 ## 📄 Licencia
 
-© 2026 Vega Negrete Fernando. Todos los derechos reservados.
+© 2026.Todos los derechos reservados.
 
 Proyecto académico desarrollado en la UTNG. El código fuente es privado y no se permite su uso, distribución o modificación sin autorización del autor.
