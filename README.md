@@ -1,4 +1,4 @@
-# 💧 PurificApp - Marketplace B2C & Plataforma Logística SaaS
+# PurificApp - Marketplace B2C & Plataforma Logística SaaS
 
 ¡Bienvenido a **PurificApp**! Esta plataforma es una solución integral dividida en dos ecosistemas (Frontend React y Backend Node) diseñada específicamente para la industria de la purificación de agua.
 
@@ -6,7 +6,7 @@ El sistema funciona como un "Marketplace Multitienda". Permite al **SuperAdminis
 
 ---
 
-## 🛠️ Tecnologías Base (Stack MERN/PERN variant)
+## Tecnologías Base (Stack MERN/PERN variant)
 
 * **Frontend:** React + Vite, JavaScript Vanilla CSS, React Router DOM, Axios.
 * **Backend:** Node.js, Express.js.
@@ -16,27 +16,27 @@ El sistema funciona como un "Marketplace Multitienda". Permite al **SuperAdminis
 
 ---
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 El código está dividido intencionalmente para la estrategia de escalado en Nube:
 
 ```bash
-📦 PurificApp-Web
- ┣ 📂 api-backend        # Motor de Node.js (Servidor Lógico)
- ┃ ┣ 📂 src              # Controladores, Middleware, Lógica Auth
- ┃ ┣ 📜 .env             # !IMPORTANTE: Tienes que crear tus variables de entorno aquí
- ┃ ┣ 📜 init_db.js       # Constructor automático de Tablas
- ┃ ┗ 📜 seed.js          # Inyector Maestro de Datos de Prueba
+PurificApp-Web
+ ┣ api-backend        # Motor de Node.js (Servidor Lógico)
+ ┃ ┣ src              # Controladores, Middleware, Lógica Auth
+ ┃ ┣ .env             # !IMPORTANTE: Tienes que crear tus variables de entorno aquí
+ ┃ ┣ init_db.js       # Constructor automático de Tablas
+ ┃ ┗ seed.js          # Inyector Maestro de Datos de Prueba
  ┃
- ┗ 📂 web-frontend       # Portal de Clientes y Dashboards React
-   ┣ 📂 public           # Assets Estáticos (Ej. Favicon de gota)
-   ┣ 📂 src              # Catálogo, Rutas, Vistas, Autenticación. Vite Configuration.
-   ┗ 📜 package.json     # Scripts "dev", "build" y "start: serve -s dist"
+ ┗ web-frontend       # Portal de Clientes y Dashboards React
+   ┣ public           # Assets Estáticos (Ej. Favicon de gota)
+   ┣ src              # Catálogo, Rutas, Vistas, Autenticación. Vite Configuration.
+   ┗ package.json     # Scripts "dev", "build" y "start: serve -s dist"
 ```
 
 ---
 
-## 🚀 Guía de Instalación para Desarrollo Local
+## Guía de Instalación para Desarrollo Local
 
 Para correr todo el ecosistema en tu máquina (`localhost`), deberás abrir **dos terminales separadas** e iniciar cada carpeta por su cuenta:
 
@@ -86,27 +86,27 @@ Entra a la página web amarilla que te suelte Vite (por ejemplo: `http://localho
 
 ---
 
-## 🧪 Datos Inyectados de Prueba (Semilla Activa)
+## Datos Inyectados de Prueba (Semilla Activa)
 
 Si ejecutaste el script `seed.js`, estos serán los usuarios con los que podrás testear las distintas vistas de poder:
 
 | Rol  | Correo Reservado | Contraseña Universal | Acceso |
 | :--- | :--- | :--- | :--- |
-| **👑 Superadmin** | `superadmin@purificapp.com` | `superadmin123`  | Módulo Maestro / Creación SaaS |
-| **🏪 Proveedor** | `juan@aguapura.com` | `proveedor123`  | Administrador Manantiales |
-| **🏪 Proveedor** | `maria@losmanantiales.com` | `proveedor2_123` | Administrador Agua Sur |
-| **🚚 Repartidor** | `repartidor_sur@aguapura.com` | `repartidor123`  | Panel Chofer Sur |
-| **🚚 Repartidor** | `repartidor_norte@...` | `repartidor123`  | Panel Chofer Norte |
-| **👤 Cliente** | `cliente@purificapp.com` | `cliente123`  | Menú E-Commerce B2C |
+| **Superadmin** | `superadmin@purificapp.com` | `superadmin123`  | Módulo Maestro / Creación SaaS |
+| **Proveedor** | `juan@aguapura.com` | `proveedor123`  | Administrador Manantiales |
+| **Proveedor** | `maria@losmanantiales.com` | `proveedor2_123` | Administrador Agua Sur |
+| **Repartidor** | `repartidor_sur@aguapura.com` | `repartidor123`  | Panel Chofer Sur |
+| **Repartidor** | `repartidor_norte@...` | `repartidor123`  | Panel Chofer Norte |
+| **Cliente** | `cliente@purificapp.com` | `cliente123`  | Menú E-Commerce B2C |
 
 ---
 
-## ☁️ Producción Global
+## Producción Global
 El proyecto está 100% optimizado para la nube. Puedes desplegar este SaaS masivo gratuitamente utilizando la configuración dual **Railway** (Para Servidor + MySQL) que explicamos a detalle en el archivo interno `DEPLOYMENT_GUIDE.md`.
 
 ---
 
-## 📄 Licencia
+## Licencia
 
 © 2026.Todos los derechos reservados.
 
